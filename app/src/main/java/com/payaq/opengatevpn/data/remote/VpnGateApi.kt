@@ -30,10 +30,10 @@ sealed interface VpnGateResult {
 class VpnGateApi {
     private val client = HttpClient(Android) {
         install(HttpTimeout) {
-            connectTimeoutMillis = 10_000
-            socketTimeoutMillis = 15_000
-            requestTimeoutMillis = 20_000
-        }
+    connectTimeoutMillis = 20_000
+    socketTimeoutMillis = 60_000
+    requestTimeoutMillis = 60_000
+}
     }
 
     /** Fetches the raw CSV. Throws on network failure so callers can tell errors from empty feeds. */
